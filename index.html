@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get Past Read</title>
+<meta name="description" content="Straight-talking dating app videos for guys: build a profile she stops on, and keep the conversation going once she replies.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one night-sky opener that looks like the videos' title cards, then comic-panel cards on pale lavender. Single theme by choice. */
+:root {
+  --night: #1b1638;
+  --night-2: #2a2256;
+  --purple: #7c4dff;
+  --lavender: #f1ecff;
+  --ink: #24204a;
+  --yellow: #ffcf3a;
+  --paper: #ffffff;
+  --muted: #5d5880;
+  --display: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --body: "Inter", "Helvetica Neue", Arial, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--lavender); color: var(--ink); font-family: var(--body); font-weight: 500; font-size: 17px; line-height: 1.55; }
+a { color: inherit; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+svg { max-width: 100%; height: auto; display: block; }
+
+/* opener */
+.top { background: var(--night); color: #fff; position: relative; overflow: hidden; }
+.stars { position: absolute; inset: 0; background-image: radial-gradient(#fff 1.2px, transparent 1.6px), radial-gradient(#b9a6ff 1px, transparent 1.4px); background-size: 140px 120px, 90px 110px; background-position: 20px 30px, 60px 80px; opacity: .45; }
+.bar { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; flex-wrap: wrap; }
+.badge { display: inline-flex; align-items: center; gap: 10px; background: #fff; color: var(--ink); border-radius: 999px; padding: 9px 20px 9px 12px; font-family: var(--display); font-weight: 900; letter-spacing: .12em; font-size: 15px; text-decoration: none; }
+.badge b { color: var(--purple); font-weight: 900; }
+.bar nav { display: flex; gap: 22px; font-weight: 700; font-size: 15px; }
+.bar nav a { text-decoration: none; opacity: .85; }
+.bar nav a:hover { opacity: 1; text-decoration: underline; }
+.hero { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: 32px; align-items: end; padding: 28px 0 0; }
+.hero-copy { padding-bottom: 56px; }
+h1 { font-family: var(--display); font-weight: 900; font-size: clamp(44px, 7vw, 82px); line-height: .98; letter-spacing: -.02em; margin: 0 0 20px; text-wrap: balance; }
+h1 .read { display: inline-block; background: var(--purple); border-radius: 18px; padding: 0 .22em .06em; transform: rotate(-2deg); }
+.lede { font-size: 20px; line-height: 1.5; max-width: 33em; color: #e4dcff; margin: 0 0 28px; }
+.cta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+.btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 800; font-size: 17px; text-decoration: none; border-radius: 999px; padding: 14px 26px; border: 3px solid #fff; }
+.btn.primary { background: var(--yellow); color: var(--ink); border-color: var(--yellow); }
+.btn.ghost { color: #fff; }
+.btn[aria-disabled="true"] { cursor: default; }
+.soon { font-size: 14px; color: #cfc4ff; flex-basis: 100%; }
+.hero-art { position: relative; align-self: end; }
+.thread { position: absolute; left: -36%; top: 8%; width: 46%; display: grid; gap: 8px; z-index: 2; }
+.msg { justify-self: end; background: var(--purple); color: #fff; border-radius: 20px 20px 6px 20px; padding: 10px 16px; font-weight: 700; font-size: 15px; box-shadow: 0 6px 0 rgba(0,0,0,.25); }
+.receipt { justify-self: end; font-size: 13px; font-weight: 700; color: #cfc4ff; display: flex; gap: 6px; align-items: center; }
+
+/* sections */
+section { padding: 64px 0; }
+h2 { font-family: var(--display); font-weight: 900; font-size: clamp(30px, 4vw, 44px); line-height: 1.05; letter-spacing: -.01em; margin: 0 0 10px; text-wrap: balance; }
+.sub { color: var(--muted); max-width: 38em; margin: 0 0 32px; }
+.videos { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.card { background: var(--paper); border: 3px solid var(--ink); border-radius: 26px; box-shadow: 8px 8px 0 var(--ink); overflow: hidden; display: flex; flex-direction: column; }
+.thumb { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-bottom: 3px solid var(--ink); display: flex; align-items: flex-end; justify-content: flex-end; }
+.thumb.t1 { background: var(--night-2); }
+.thumb.t2 { background: var(--purple); }
+.thumb svg { width: 46%; margin-right: 4%; margin-bottom: -12%; }
+.thumb .tt { position: absolute; left: 6%; top: 12%; width: 52%; color: #fff; font-family: var(--display); font-weight: 900; font-size: clamp(26px, 4.2vw, 44px); line-height: .95; letter-spacing: -.01em; text-shadow: 0 4px 0 rgba(0,0,0,.25); }
+.thumb .tt em { font-style: normal; color: var(--yellow); }
+.ep { position: absolute; left: 6%; bottom: 9%; background: #fff; color: var(--ink); font-weight: 800; font-size: 13px; letter-spacing: .1em; border-radius: 999px; padding: 5px 12px; }
+.card-body { padding: 22px 24px 26px; display: grid; gap: 10px; }
+.card h3 { font-family: var(--display); font-weight: 800; font-size: 22px; line-height: 1.2; margin: 0; }
+.card p { margin: 0; color: var(--muted); }
+.meta { display: flex; gap: 10px; flex-wrap: wrap; font-size: 14px; font-weight: 700; }
+.pill { background: var(--lavender); border-radius: 999px; padding: 4px 12px; font-variant-numeric: tabular-nums; }
+.pill.status { background: var(--yellow); }
+.how { background: var(--paper); border-top: 3px solid var(--ink); border-bottom: 3px solid var(--ink); }
+.points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin: 0; padding: 0; list-style: none; }
+.points li { border-left: 6px solid var(--purple); padding: 2px 0 2px 18px; }
+.points h3 { font-family: var(--display); font-weight: 800; font-size: 20px; margin: 0 0 6px; }
+.points p { margin: 0; color: var(--muted); }
+footer { padding: 36px 0 48px; font-size: 15px; color: var(--muted); }
+footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+[hidden] { display: none !important; }
+@media (max-width: 800px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-copy { padding-bottom: 8px; }
+  .hero-art { max-width: 340px; margin: 0 auto; }
+  .thread { position: static; width: auto; margin: 0 0 4px; }
+  .videos, .points { grid-template-columns: 1fr; }
+  .bar nav { display: none; }
+}
+</style>
+</head>
+<body>
+<!--
+  TO UPDATE AFTER LAUNCH: fill in the three values in the script at the bottom of this file
+  (YouTube channel link, video links, contact email). Empty values show "launching soon".
+-->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="iris_host" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14456b"/><stop offset=".55" stop-color="#2f9fd6"/><stop offset="1" stop-color="#b8f0ff"/></linearGradient>
+<linearGradient id="iris_maya" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2a10"/><stop offset=".55" stop-color="#b8682a"/><stop offset="1" stop-color="#ffd38a"/></linearGradient>
+<linearGradient id="iris_jake" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f3a7a"/><stop offset=".55" stop-color="#3f6fd0"/><stop offset="1" stop-color="#9cc4ff"/></linearGradient>
+</defs></svg>
+
+<header class="top">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="bar">
+      <a class="badge" href="#top" aria-label="Get Past Read">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#24204a"/><path d="M7 17 L12 22 L21 11" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 20 L18 22 L27 11" stroke="#7c4dff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>GET PAST <b>READ</b></span>
+      </a>
+      <nav aria-label="Sections"><a href="#videos">Videos</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
+    </div>
+    <div class="hero" id="top">
+      <div class="hero-copy">
+        <h1>Get past <span class="read">&ldquo;Read.&rdquo;</span></h1>
+        <p class="lede">Dating app videos for guys, told from her side of the screen. Build a profile she stops on, then keep the conversation going once she replies.</p>
+        <div class="cta">
+          <a class="btn primary" id="yt-btn" aria-disabled="true">Launching soon on YouTube</a>
+          <a class="btn ghost" href="#videos">See the first two videos</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="thread" aria-hidden="true">
+          <div class="msg">hey</div>
+          <div class="receipt"><svg width="20" height="12" viewBox="0 0 20 12"><path d="M1 6 L5 10 L12 2" stroke="#cfc4ff" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M8 9 L9 10 L16 2" stroke="#cfc4ff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>Read 9:41 PM</div>
+        </div>
+        <svg viewBox="-250 -180 520 600" role="img" aria-label="The channel's host, waving"><g transform="translate(0,-0.17512243028274027) scale(1)"><path d="M-102,-6 C-122,-146 122,-146 102,-6 L98,52 Q60,70 0,62 Q-60,70 -98,52 Z" fill="#c3cad8" stroke="#3a2430" stroke-width="2.5"/><path d="M-32,160 C-74,164 -104,182 -110,214 C-116,240 -122,266 -116,290 C-110,310 -94,322 -86,342 C-80,368 -84,404 -102,432 C-112,448 -118,456 -120,460 L120,460 C118,456 112,448 102,432 C84,404 80,368 86,342 C94,322 110,310 116,290 C122,266 116,240 110,214 C104,182 74,164 32,160 Z" fill="#f7f8fb" stroke="#3a2430" stroke-width="3"/><path d="M-96,262 Q-56,308 -6,284 M96,262 Q56,308 6,284" stroke="#3a2430" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".4"/><path d="M-92,270 Q-56,312 -8,290 L-8,300 Q-56,322 -90,286Z M92,270 Q56,312 8,290 L8,300 Q56,322 90,286Z" fill="#000" opacity=".06"/><path d="M-30,164 Q0,204 30,164" fill="#ffe2cc" stroke="#3a2430" stroke-width="3"/><path d="M-33,166 Q0,210 33,166" fill="none" stroke="#7c4dff" stroke-width="7"/><path d="M-30,164 Q0,204 30,164" fill="none" stroke="#3a2430" stroke-width="2"/><g>
+    <circle cx="0" cy="268" r="44" fill="#24204a" stroke="#ffcf3a" stroke-width="4"/>
+    <path d="M-26,268 A26,26 0 0 1 26,268" fill="none" stroke="#fff" stroke-width="2.5" opacity=".7"/>
+    <path d="M7,232 L-13,270 L3,270 L-7,304 L19,262 L3,262 L13,232 Z" fill="#7c4dff" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+    <circle cx="-22" cy="240" r="3" fill="#fff"/><circle cx="28" cy="290" r="2.5" fill="#fff"/><circle cx="-28" cy="292" r="2" fill="#ffcf3a"/>
+    <text x="0" y="338" text-anchor="middle" font-family="Inter, sans-serif" font-weight="900" font-size="18" letter-spacing="2" fill="#24204a">PAPER COMETS</text>
+    <text x="0" y="357" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="11" letter-spacing="4" fill="#7c4dff">WORLD TOUR</text>
+  </g><path d="M112,232 Q134,330 122,420" stroke="#3a2430" stroke-width="29" fill="none" stroke-linecap="round"/><path d="M112,232 Q134,330 122,420" stroke="#ffe2cc" stroke-width="24" fill="none" stroke-linecap="round"/><ellipse cx="122" cy="430" rx="17" ry="20" fill="#ffe2cc" stroke="#3a2430" stroke-width="2.5"/><path d="M-106,196 Q-204,182 -175,70" stroke="#3a2430" stroke-width="29" fill="none" stroke-linecap="round"/><path d="M-106,196 Q-204,182 -175,70" stroke="#ffe2cc" stroke-width="24" fill="none" stroke-linecap="round"/><g transform="rotate(-13.708488208118437 -175 60)"><ellipse cx="-175" cy="40" rx="24" ry="28" fill="#ffe2cc" stroke="#3a2430" stroke-width="2.5"/><rect x="-193" y="2" width="9" height="26" rx="4.5" fill="#ffe2cc" stroke="#3a2430" stroke-width="2"/><rect x="-184" y="2" width="9" height="26" rx="4.5" fill="#ffe2cc" stroke="#3a2430" stroke-width="2"/><rect x="-175" y="2" width="9" height="26" rx="4.5" fill="#ffe2cc" stroke="#3a2430" stroke-width="2"/><rect x="-166" y="2" width="9" height="26" rx="4.5" fill="#ffe2cc" stroke="#3a2430" stroke-width="2"/></g><path d="M-215,-11.157549125507694 Q-213.32636763117384,-1.673632368826154 -203.8424508744923,0 Q-213.32636763117384,1.673632368826154 -215,11.157549125507694 Q-216.67363236882616,1.673632368826154 -226.1575491255077,0 Q-216.67363236882616,-1.673632368826154 -215,-11.157549125507694Z" fill="#fff6a0" stroke="#fff" stroke-width="1"/><path d="M-98,197 L-156,189" stroke="#3a2430" stroke-width="40" fill="none"/><path d="M-66,200 L-153,189.5" stroke="#f7f8fb" stroke-width="34" fill="none"/><path d="M-147,173 L-149.5,207" stroke="#7c4dff" stroke-width="8"/><path d="M-100,214 Q-104,222 -108,232" stroke="#3a2430" stroke-width="3" fill="none" stroke-linecap="round"/><g transform="rotate(0 100 192)"><path d="M96,170 C120,182 134,210 136,246 L100,256 C100,232 100,204 88,182Z" fill="#f7f8fb" stroke="#3a2430" stroke-width="3"/><path d="M135,240 L100,250" stroke="#7c4dff" stroke-width="8" stroke-linecap="round"/></g><path d="M-20,84 L-20,168 Q0,176 20,168 L20,84 Z" fill="#f4c0a2"/><ellipse cx="-88" cy="12" rx="12" ry="18" fill="#f4c0a2"/><ellipse cx="88" cy="12" rx="12" ry="18" fill="#f4c0a2"/><path d="M-88,-20 C-92,-118 92,-118 88,-20 C86,32 58,84 0,110 C-58,84 -86,32 -88,-20 Z" fill="#ffe2cc" stroke="#3a2430" stroke-width="2.5"/><path d="M60,20 C70,50 50,84 0,110 C40,84 56,60 60,20Z" fill="#f4c0a2" opacity=".6"/><ellipse cx="-54" cy="44" rx="16" ry="7" fill="#ff8fa8" opacity="0.35"/><ellipse cx="54" cy="44" rx="16" ry="7" fill="#ff8fa8" opacity="0.35"/><ellipse cx="-40" cy="8" rx="21" ry="25" fill="#fff"/><ellipse cx="-41" cy="11" rx="15.5" ry="21" fill="url(#iris_host)"/><ellipse cx="-41" cy="13" rx="7" ry="11" fill="#1a1020"/><circle cx="-46" cy="1" r="6.5" fill="#fff"/><circle cx="-34" cy="20" r="3" fill="#fff" opacity=".9"/><path d="M-16,5 Q-36,-26 -64,-3 L-71,-11" fill="none" stroke="#3a2430" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-51,34 Q-40,37 -28,33" stroke="#3a2430" stroke-width="2" fill="none" opacity=".55"/><path d="M-60,-6 Q-70,-10 -73,-18" stroke="#3a2430" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-32" cy="6" r="2.6" fill="#fff" opacity=".9"/><ellipse cx="40" cy="8" rx="21" ry="25" fill="#fff"/><ellipse cx="41" cy="11" rx="15.5" ry="21" fill="url(#iris_host)"/><ellipse cx="41" cy="13" rx="7" ry="11" fill="#1a1020"/><circle cx="34" cy="1" r="6.5" fill="#fff"/><circle cx="46" cy="20" r="3" fill="#fff" opacity=".9"/><path d="M16,5 Q36,-26 64,-3 L71,-11" fill="none" stroke="#3a2430" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M29,34 Q40,37 52,33" stroke="#3a2430" stroke-width="2" fill="none" opacity=".55"/><path d="M60,-6 Q70,-10 73,-18" stroke="#3a2430" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="48" cy="6" r="2.6" fill="#fff" opacity=".9"/><path d="M3,40 L-2,48 L4,49" stroke="#3a2430" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/><path d="M-15,68 Q0,79 15,68" stroke="#3a2430" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="75" rx="9" ry="3.2" fill="#e8707f" opacity=".35"/><path d="M-104,40 C-120,-40 -112,-120 -50,-138 L-70,-156 L-24,-146 L-12,-166 L14,-144 L44,-160 L48,-134 L86,-138 L74,-114 C112,-96 122,-40 104,40 L96,0 L88,4 L82,-50 L66,-34 L58,-80 L40,-52 L28,-92 L10,-58 L-4,-98 L-20,-56 L-34,-90 L-46,-50 L-62,-80 L-72,-36 L-86,-50 L-92,4 Z" fill="#eef1f7" stroke="#3a2430" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M-60,-112 Q-10,-132 48,-116 Q-10,-122 -60,-102 Z" fill="#ffffff"/>
+      <path d="M-30,-130 L-20,-104 M18,-136 L22,-108 M54,-120 L48,-96" stroke="#ffffff" stroke-width="4" stroke-linecap="round"/>
+      <path d="M-98,-10 L-110,40 L-92,24 Z M98,-10 L110,40 L92,24 Z" fill="#eef1f7" stroke="#3a2430" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="-92" cy="34" r="4" fill="#cfd8e8" stroke="#3a2430" stroke-width="1.5"/><circle cx="92" cy="34" r="4" fill="#cfd8e8" stroke="#3a2430" stroke-width="1.5"/><path d="M-24,-30 Q-42,-38 -62,-33" stroke="#a9b1c2" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M24,-30 Q42,-38 62,-33" stroke="#a9b1c2" stroke-width="6" fill="none" stroke-linecap="round"/></g></svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="videos">
+  <div class="wrap">
+    <h2>The first two videos</h2>
+    <p class="sub">Start with the profile, because it decides whether there is a conversation at all. Then learn what to say once she answers.</p>
+    <div class="videos">
+      <article class="card">
+        <div class="thumb t1">
+          <div class="tt">PROFILE <em>911</em></div>
+          <span class="ep">VIDEO 1</span>
+          <svg viewBox="-190 -180 380 520" role="img" aria-label="Jake, smiling"><path d="M-26,96 L-26,178 Q0,186 26,178 L26,96 Z" fill="#f4c0a2"/><g transform="scale(true,1)"><path d="M-142,440 C-144,256 -112,178 -40,160 L40,160 C112,178 144,256 142,440 Z" fill="#b8363d" stroke="#3a2430" stroke-width="3"/><path d="M-38,161 Q0,200 38,161" fill="#f4c0a2" stroke="#3a2430" stroke-width="3"/></g><g transform="translate(0,0)"><path d="M-126,262 Q-150,350 -140,436" stroke="#3a2430" stroke-width="42" fill="none" stroke-linecap="round"/><path d="M-126,262 Q-150,350 -140,436" stroke="#ffe2cc" stroke-width="36" fill="none" stroke-linecap="round"/><circle cx="-140" cy="444" r="23" fill="#ffe2cc" stroke="#3a2430" stroke-width="3"/></g><g transform="translate(0,0)"><path d="M126,262 Q150,350 140,436" stroke="#3a2430" stroke-width="42" fill="none" stroke-linecap="round"/><path d="M126,262 Q150,350 140,436" stroke="#ffe2cc" stroke-width="36" fill="none" stroke-linecap="round"/><circle cx="140" cy="444" r="23" fill="#ffe2cc" stroke="#3a2430" stroke-width="3"/></g><g transform="scale(true,1)"><path d="M-56,166 C-110,172 -142,212 -148,264 L-102,278 C-102,248 -98,222 -84,204" fill="#b8363d" stroke="#3a2430" stroke-width="3" stroke-linejoin="round"/><path d="M56,166 C110,172 142,212 148,264 L102,278 C102,248 98,222 84,204" fill="#992b31" stroke="#3a2430" stroke-width="3" stroke-linejoin="round"/></g><path d="M-100,10 C-118,-120 118,-130 100,10 L92,40 L-92,40 Z" fill="#3b2a2a"/><path d="M-26,80 L-26,140 Q0,150 26,140 L26,80 Z" fill="#f4c0a2"/><ellipse cx="-88" cy="12" rx="12" ry="18" fill="#f4c0a2"/><ellipse cx="88" cy="12" rx="12" ry="18" fill="#f4c0a2"/><path d="M-88,-20 C-92,-118 92,-118 88,-20 C86,32 58,84 0,110 C-58,84 -86,32 -88,-20 Z" fill="#ffe2cc" stroke="#3a2430" stroke-width="2.5"/><path d="M60,20 C70,50 50,84 0,110 C40,84 56,60 60,20Z" fill="#f4c0a2" opacity=".6"/><ellipse cx="-54" cy="44" rx="16" ry="7" fill="#ff8fa8" opacity="0.65"/><ellipse cx="54" cy="44" rx="16" ry="7" fill="#ff8fa8" opacity="0.65"/><path d="M-60,16 Q-40,-8 -20,16" fill="none" stroke="#3a2430" stroke-width="6" stroke-linecap="round"/><path d="M20,16 Q40,-8 60,16" fill="none" stroke="#3a2430" stroke-width="6" stroke-linecap="round"/><path d="M3,40 L-2,48 L4,49" stroke="#3a2430" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/><path d="M-20,64 Q0,64 20,64 Q14,90 0,90 Q-14,90 -20,64 Z" fill="#8a2c3a"/><path d="M-12,82 Q0,92 12,82 Q0,84 -12,82Z" fill="#e86a7a"/><path d="M-20,64 L20,64" stroke="#3a2430" stroke-width="3" stroke-linecap="round"/><path d="M-100,8 L-96,-60 L-120,-78 L-86,-96 L-96,-128 L-56,-118 L-44,-150 L-10,-128 L14,-156 L34,-124 L70,-140 L68,-108 L108,-104 L94,-70 L104,2 L84,-36 L76,-8 L62,-48 L44,-24 L32,-56 L12,-30 L0,-60 L-18,-28 L-30,-58 L-48,-24 L-60,-54 L-78,-12 L-82,-42 Z" fill="#3b2a2a"/>
+      <path d="M-62,-100 Q-10,-122 52,-104 Q-6,-112 -62,-92 Z" fill="#6a4a44"/><path d="M-24,-36 Q-42,-41 -62,-36" stroke="#3b2a2a" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M24,-36 Q42,-41 62,-36" stroke="#3b2a2a" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <div class="card-body">
+          <h3>Profile 911: Your Profile Is the Problem (Here&rsquo;s the Fix)</h3>
+          <p>Jake&rsquo;s profile gets rebuilt one section at a time: lead photo, the other photos, the bio, the prompts and the basics. Ends with a seven-point checklist.</p>
+          <div class="meta"><span class="pill">10 min</span><span class="pill status" data-video="0">Coming soon</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <div class="thumb t2">
+          <div class="tt">KEEP IT <em>GOING</em></div>
+          <span class="ep">VIDEO 2</span>
+          <svg viewBox="-190 -180 380 520" role="img" aria-label="Maya, smiling"><path d="M-30,160 C-70,164 -104,180 -112,214 C-118,240 -122,262 -116,286 C-110,304 -96,312 -92,330 L92,330 C96,312 110,304 116,286 C122,262 118,240 112,214 C104,180 70,164 30,160 Z" fill="#b8a9f0" stroke="#3a2430" stroke-width="3"/><path d="M-104,262 Q-60,312 -6,286 M104,262 Q60,312 6,286" stroke="#3a2430" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".45"/><path d="M-98,272 Q-58,316 -8,292 L-8,304 Q-58,326 -94,290Z M98,272 Q58,316 8,292 L8,304 Q58,326 94,290Z" fill="#000" opacity=".07"/><path d="M-34,164 Q0,214 34,164" fill="#ffe2cc" stroke="#3a2430" stroke-width="3"/><path d="M-116,236 Q-134,285 -130,329" stroke="#3a2430" stroke-width="32" fill="none"/><path d="M-116,236 Q-134,285 -130,330" stroke="#ffe2cc" stroke-width="26" fill="none"/><path d="M116,236 Q134,285 130,329" stroke="#3a2430" stroke-width="32" fill="none"/><path d="M116,236 Q134,285 130,330" stroke="#ffe2cc" stroke-width="26" fill="none"/><path d="M-96,176 C-118,188 -132,214 -134,252 L-100,262 C-100,236 -100,206 -88,184Z" fill="#b8a9f0" stroke="#3a2430" stroke-width="3"/><path d="M96,176 C118,188 132,214 134,252 L100,262 C100,236 100,206 88,184Z" fill="#b8a9f0" stroke="#3a2430" stroke-width="3"/><path d="M-132,244 L-101,254 M132,244 L101,254" stroke="#8f7fd6" stroke-width="5" stroke-linecap="round"/><path d="M-34,164 Q0,214 34,164" fill="none" stroke="#8f7fd6" stroke-width="5"/><path d="M-28,170 Q0,204 28,170" stroke="#ffcf3a" stroke-width="2.5" fill="none"/><path d="M0,204 l-6,-7 a4,4 0 0 1 6,-4 a4,4 0 0 1 6,4z" fill="#ff6b6b" stroke="#3a2430" stroke-width="1.5"/><path d="M-104,-6 C-126,-150 126,-150 104,-6 C116,50 132,120 124,190 Q134,240 108,262 Q96,236 98,200 Q84,250 58,248 Q72,206 66,160 L-66,160 Q-72,206 -58,248 Q-84,250 -98,200 Q-96,236 -108,262 Q-134,240 -124,190 C-132,120 -116,50 -104,-6 Z" fill="#241614"/>
+      <path d="M-112,120 Q-100,180 -112,230 M112,120 Q100,180 112,230" stroke="#3c2622" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/><path d="M-20,84 L-20,168 Q0,176 20,168 L20,84 Z" fill="#f4c0a2"/><ellipse cx="-88" cy="12" rx="12" ry="18" fill="#f4c0a2"/><ellipse cx="88" cy="12" rx="12" ry="18" fill="#f4c0a2"/><path d="M-88,-20 C-92,-118 92,-118 88,-20 C86,32 58,84 0,110 C-58,84 -86,32 -88,-20 Z" fill="#ffe2cc" stroke="#3a2430" stroke-width="2.5"/><path d="M60,20 C70,50 50,84 0,110 C40,84 56,60 60,20Z" fill="#f4c0a2" opacity=".6"/><ellipse cx="-54" cy="44" rx="16" ry="7" fill="#ff8fa8" opacity="0.35"/><ellipse cx="54" cy="44" rx="16" ry="7" fill="#ff8fa8" opacity="0.35"/><ellipse cx="-40" cy="8" rx="21" ry="25" fill="#fff"/><ellipse cx="-41" cy="11" rx="15.5" ry="21" fill="url(#iris_maya)"/><ellipse cx="-41" cy="13" rx="7" ry="11" fill="#1a1020"/><circle cx="-46" cy="1" r="6.5" fill="#fff"/><circle cx="-34" cy="20" r="3" fill="#fff" opacity=".9"/><path d="M-16,5 Q-36,-26 -64,-3 L-71,-11" fill="none" stroke="#3a2430" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M-51,34 Q-40,37 -28,33" stroke="#3a2430" stroke-width="2" fill="none" opacity=".55"/><path d="M-60,-6 Q-70,-10 -73,-18" stroke="#3a2430" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-32" cy="6" r="2.6" fill="#fff" opacity=".9"/><ellipse cx="40" cy="8" rx="21" ry="25" fill="#fff"/><ellipse cx="41" cy="11" rx="15.5" ry="21" fill="url(#iris_maya)"/><ellipse cx="41" cy="13" rx="7" ry="11" fill="#1a1020"/><circle cx="34" cy="1" r="6.5" fill="#fff"/><circle cx="46" cy="20" r="3" fill="#fff" opacity=".9"/><path d="M16,5 Q36,-26 64,-3 L71,-11" fill="none" stroke="#3a2430" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M29,34 Q40,37 52,33" stroke="#3a2430" stroke-width="2" fill="none" opacity=".55"/><path d="M60,-6 Q70,-10 73,-18" stroke="#3a2430" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="48" cy="6" r="2.6" fill="#fff" opacity=".9"/><path d="M3,40 L-2,48 L4,49" stroke="#3a2430" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/><path d="M-15,68 Q0,79 15,68" stroke="#3a2430" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="0" cy="75" rx="9" ry="3.2" fill="#e8707f" opacity=".35"/><path d="M-102,44 C-116,-104 -40,-140 12,-138 C74,-136 116,-98 102,40 L94,-22 Q84,-54 58,-70 Q66,-36 60,-4 Q44,-48 14,-78 Q8,-46 -10,-26 Q-16,-62 -44,-80 Q-58,-48 -64,-12 Q-74,-40 -84,-46 Q-92,-10 -90,24 Z" fill="#241614"/>
+      <path d="M-98,-30 Q-118,50 -106,128 Q-100,150 -90,160 Q-96,110 -90,60 Q-86,20 -84,-10 Z" fill="#241614"/>
+      <path d="M98,-30 Q118,50 106,128 Q100,150 90,160 Q96,110 90,60 Q86,20 84,-10 Z" fill="#241614"/>
+      <path d="M-70,-100 Q-10,-126 60,-108 Q-6,-114 -70,-90 Z" fill="#5e3f3a"/>
+      <path d="M-40,-120 Q-30,-96 -46,-80 M30,-124 Q40,-98 28,-80" stroke="#5e3f3a" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/>
+      <g transform="translate(70,-92) rotate(20)"><rect x="-16" y="-5" width="32" height="10" rx="5" fill="#ffcf3a" stroke="#3a2430" stroke-width="2.5"/><circle cx="-12" cy="0" r="3" fill="#fff"/></g><path d="M-24,-30 Q-42,-38 -62,-33" stroke="#1e1210" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M24,-30 Q42,-38 62,-33" stroke="#1e1210" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+        </div>
+        <div class="card-body">
+          <h3>Keep It Going: How to Hold a Conversation So You Get Past Read</h3>
+          <p>What to send after the match, how to answer so she has something to reply to, and how to move from small talk to an actual date.</p>
+          <div class="meta"><span class="pill">10 min</span><span class="pill status" data-video="1">Coming soon</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="wrap">
+    <h2>How the videos work</h2>
+    <p class="sub">Every video follows one guy, Jake, and shows the fix on screen.</p>
+    <ul class="points">
+      <li><h3>Her side of the screen</h3><p>A woman narrates what she actually sees, and what she thinks when she sees it.</p></li>
+      <li><h3>Before and after</h3><p>Each tip comes with the weak version and the rewrite, side by side.</p></li>
+      <li><h3>No pickup lines</h3><p>Nothing to memorize. The goal is to look like a real, specific, decent guy.</p></li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer id="contact">
+  <div class="wrap row">
+    <span>Get Past Read Ltd</span>
+    <span id="contact-line" hidden>Contact: <a id="contact-link"></a></span>
+    <span id="handle">@getpastread</span>
+  </div>
+</footer>
+
+<script>
+// ---- Fill these in after launch ----
+var SITE = {
+  youtubeChannel: "",          // e.g. "https://www.youtube.com/@getpastread"
+  videoLinks: ["", ""],        // link to Video 1, link to Video 2
+  contactEmail: ""             // e.g. an address at getpastread.com
+};
+// ------------------------------------
+(function () {
+  var b = document.getElementById("yt-btn");
+  if (SITE.youtubeChannel) { b.href = SITE.youtubeChannel; b.textContent = "Watch on YouTube"; b.removeAttribute("aria-disabled"); b.rel = "noopener"; }
+  document.querySelectorAll("[data-video]").forEach(function (el) {
+    var u = SITE.videoLinks[+el.getAttribute("data-video")];
+    if (u) { var a = document.createElement("a"); a.href = u; a.rel = "noopener"; a.className = el.className; a.textContent = "Watch now"; el.replaceWith(a); }
+  });
+  if (SITE.contactEmail) { var l = document.getElementById("contact-link"); l.href = "mailto:" + SITE.contactEmail; l.textContent = SITE.contactEmail; document.getElementById("contact-line").hidden = false; }
+})();
+</script>
+</body>
+</html>
