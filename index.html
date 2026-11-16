@@ -86,7 +86,8 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
 @media (max-width: 800px) {
   .hero { grid-template-columns: 1fr; }
   .hero-copy { padding-bottom: 8px; }
-  .hero-art { max-width: 340px; margin: 0 auto; }
+  .hero-art { width: 100%; max-width: 340px; margin: 0 auto; }
+  .hero-art > svg { width: 100%; }
   .thread { position: static; width: auto; margin: 0 0 4px; }
   .videos, .points { grid-template-columns: 1fr; }
   .bar nav { display: none; }
