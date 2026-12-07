@@ -191,13 +191,13 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
     <h2>Fix your dating profile, one piece at a time</h2>
     <p class="sub">A five-part series on the profile itself, because it decides whether there&rsquo;s a conversation at all. New episodes every Sunday at 6 PM Eastern.</p>
     <div class="videos">
-      <article class="card feature" data-live="2026-12-06T23:00:00Z" data-url="https://youtu.be/WDZ3wmtosbM">
-        <div class="thumb"><img src="img/p911.jpg" width="800" height="450" alt="Thumbnail for Why You're Not Getting Matches" loading="eager"><span class="ep">EPISODE 1</span></div>
+      <article data-static-live class="card feature" data-live="2026-12-06T23:00:00Z" data-url="https://youtu.be/WDZ3wmtosbM">
+        <a class="thumb" href="https://youtu.be/WDZ3wmtosbM" rel="noopener"><img src="img/p911.jpg" width="800" height="450" alt="Thumbnail for Why You're Not Getting Matches" loading="eager"><span class="ep">EPISODE 1</span></a>
         <div class="card-body">
           <h3>Why You're Not Getting Matches: Dating App Profile Tips for Guys</h3>
           <p>Start here for an overview. Jake&rsquo;s profile gets rebuilt one section at a time: lead photo, the other photos, the bio, the prompts and the basics. Ends with a seven-point checklist.</p>
-          <div class="meta"><span class="pill">10 min</span><span class="pill status">Coming soon</span></div>
-          <p class="src" hidden><a href="articles/dating-profile-tips-for-guys.html">Read the article: what the research says &rarr;</a></p>
+          <div class="meta"><span class="pill">10 min</span><a class="pill status" href="https://youtu.be/WDZ3wmtosbM" rel="noopener">Watch now</a></div>
+          <p class="src"><a href="articles/dating-profile-tips-for-guys.html">Read the article: what the research says &rarr;</a></p>
         </div>
       </article>
       <article class="card" data-live="2026-12-13T23:00:00Z" data-url="https://youtu.be/2y8jboGYOPQ">
@@ -206,7 +206,7 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
           <h3>Stop Looking Mad: How to Smile in Dating App Photos</h3>
           <p>Why your neutral face reads as irritated, where the &ldquo;don&rsquo;t smile&rdquo; advice came from, which smile to lead with, and where a serious photo fits.</p>
           <div class="meta"><span class="pill">8 min</span><span class="pill status">Coming soon</span></div>
-          <p class="src" hidden><a href="articles/smile-in-dating-app-photos.html">Read the article: what the research says &rarr;</a></p>
+          <p class="src" hidden><a data-article="articles/smile-in-dating-app-photos.html">Read the article: what the research says &rarr;</a></p>
         </div>
       </article>
       <article class="card" data-live="2026-12-20T23:00:00Z" data-url="https://youtu.be/wbjTve7ZePQ">
@@ -215,7 +215,7 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
           <h3>Your Background Is Talking: Best Dating App Photos for Guys</h3>
           <p>Why selfies cost you, why to step back from the camera, and why at least half your photos should be taken outside your home.</p>
           <div class="meta"><span class="pill">6 min</span><span class="pill status">Coming soon</span></div>
-          <p class="src" hidden><a href="articles/dating-app-photo-background.html">Read the article: what the research says &rarr;</a></p>
+          <p class="src" hidden><a data-article="articles/dating-app-photo-background.html">Read the article: what the research says &rarr;</a></p>
         </div>
       </article>
       <article class="card" data-live="2026-12-27T23:00:00Z" data-url="https://youtu.be/-L82EsDOo94">
@@ -224,7 +224,7 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
           <h3>Your Lighting Is Lying: Better Dating App Photos for Guys</h3>
           <p>Where the light should come from, why to skip the flash, getting exposure right for darker skin, and what to wear.</p>
           <div class="meta"><span class="pill">6 min</span><span class="pill status">Coming soon</span></div>
-          <p class="src" hidden><a href="articles/dating-app-photo-lighting.html">Read the article: what the research says &rarr;</a></p>
+          <p class="src" hidden><a data-article="articles/dating-app-photo-lighting.html">Read the article: what the research says &rarr;</a></p>
         </div>
       </article>
       <article class="card" data-live="2027-01-03T23:00:00Z" data-url="https://youtu.be/1mq9C-hxyDs">
@@ -233,7 +233,7 @@ footer .row { display: flex; justify-content: space-between; gap: 16px; flex-wra
           <h3>What She Reads Into Your Bio: How to Write a Dating App Bio for Guys</h3>
           <p>Does she read it? How confidence comes through in writing, the kind of humor that works, what to write about, and why typos cost you.</p>
           <div class="meta"><span class="pill">6 min</span><span class="pill status">Coming soon</span></div>
-          <p class="src" hidden><a href="articles/dating-app-bio.html">Read the article: what the research says &rarr;</a></p>
+          <p class="src" hidden><a data-article="articles/dating-app-bio.html">Read the article: what the research says &rarr;</a></p>
         </div>
       </article>
     </div>
@@ -284,6 +284,7 @@ var CONTACT_EMAIL = "info@getpastread.com";
   var now = location.hash === "#preview" ? Infinity : Date.now();
   var fmt = { month: "short", day: "numeric", timeZone: "America/New_York" };
   document.querySelectorAll("[data-live]").forEach(function (card) {
+    if (card.hasAttribute("data-static-live")) return;
     var t = Date.parse(card.getAttribute("data-live"));
     var pill = card.querySelector(".pill.status");
     if (now >= t) {
@@ -292,7 +293,7 @@ var CONTACT_EMAIL = "info@getpastread.com";
       pill.replaceWith(a);
       var th = card.querySelector(".thumb"), link = document.createElement("a");
       link.href = a.href; link.rel = "noopener"; link.className = th.className; link.innerHTML = th.innerHTML; th.replaceWith(link);
-      card.querySelector(".src").hidden = false;
+      var src = card.querySelector(".src"), sa = src.querySelector("a[data-article]"); if (sa) sa.href = sa.getAttribute("data-article"); src.hidden = false;
     } else {
       pill.textContent = "Premieres " + new Date(t).toLocaleDateString("en-US", fmt);
     }
