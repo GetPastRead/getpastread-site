@@ -1,0 +1,7 @@
+# Send duplicate .html addresses to the main address. Add one line per new article.
+/articles/dating-app-bio.html  /articles/dating-app-bio  301!
+/articles/dating-app-photo-background.html  /articles/dating-app-photo-background  301!
+/articles/dating-app-photo-lighting.html  /articles/dating-app-photo-lighting  301!
+/articles/dating-profile-tips-for-guys.html  /articles/dating-profile-tips-for-guys  301!
+/articles/smile-in-dating-app-photos.html  /articles/smile-in-dating-app-photos  301!
+/index.html  /  301!
